@@ -1,51 +1,76 @@
-# [Traccar](https://www.traccar.org)
+# Traccar GPS Tracking Server
+
+High-performance, modular [GPS tracking server](https://www.traccar.org).
 
 ## Overview
 
-Traccar is an open source GPS tracking system. This repository contains Java-based back-end service. It supports more than 200 GPS protocols and more than 2000 models of GPS tracking devices. Traccar can be used with any major SQL database system. It also provides easy to use [REST API](https://www.traccar.org/traccar-api/).
+Traccar is the most popular open-source GPS tracking system. It supports over 200 tracking protocols and thousands of device models. This repository contains the backend server written in Java.
 
-Other parts of Traccar solution include:
+For the web interface, please check the [traccar-web repository](https://github.com/traccar/traccar-web).
 
-- [Traccar web app](https://github.com/traccar/traccar-web)
-- [Traccar Manager app](https://github.com/traccar/traccar-manager)
+## Tech Stack
 
-There is also a set of mobile apps that you can use for tracking mobile devices:
+- **Lanuage**: Java 17
+- **Networking**: [Netty](https://netty.io/)
+- **Dependency Injection**: [Guice](https://github.com/google/guice)
+- **API**: [Jersey](https://eclipse-ee4j.github.io/jersey/) (JAX-RS)
+- **Database Persistence**: Custom lightweight storage layer with [HikariCP](https://github.com/brettwooldridge/HikariCP)
+- **Migrations**: [Liquibase](https://www.liquibase.org/)
+- **Build System**: [Gradle](https://gradle.org/)
 
-- [Traccar Client app](https://github.com/traccar/traccar-client)
+## Getting Started
 
-## Features
+### Prerequisites
 
-Some of the available features include:
+- Java Development Kit (JDK) 17 or newer
+- A database (H2, MySQL, PostgreSQL, MariaDB, or SQL Server)
 
-- Real-time GPS tracking
-- Driver behaviour monitoring
-- Detailed and summary reports
-- Geofencing functionality
-- Alarms and notifications
-- Account and device management
-- Email and SMS support
+### Installation & Development
 
-## Build
+1. **Clone** the repository.
+2. **Setup** the configuration file (default is `debug.xml`).
+3. **Run** the server using Gradle:
 
-Please read [build from source documentation](https://www.traccar.org/build/) on the official website.
+```bash
+./gradlew run
+```
 
-## Team
+### Build
 
-- Anton Tananaev ([anton@traccar.org](mailto:anton@traccar.org))
-- Andrey Kunitsyn ([andrey@traccar.org](mailto:andrey@traccar.org))
+To build a standalone JAR file:
+
+```bash
+./gradlew assemble
+```
+
+The output will be in the `target` directory.
+
+## Core Services
+
+- **Protocol Decoders**: High-performance networking layer using Netty to handle device communication.
+- **REST API**: Comprehensive management API for users, devices, geofences, and reports.
+- **Event Engine**: Automatic event generation for geofences, overspeeding, and maintenance.
+- **Forwarding**: Support for forwarding GPS data to external systems (HTTP, MQTT, Kafka, etc.).
+
+## Documentation
+
+- [Project Structure](docs/structure.md)
+- [Testing Guide](docs/testing.md) (How to write protocol tests)
+- [Configuration Reference](docs/configuration.md) (Keys.java & traccar.xml)
+- [Advanced Concepts](docs/advanced.md) (Computed Attributes & Notifications)
+- [Protocol Development](docs/protocols.md) (Adding new hardware support)
+- [Caching Architecture](docs/caching.md) (In-memory performance)
+- [CI/CD & Code Quality](docs/operations.md) (GitHub Actions & Checkstyle)
+- [Troubleshooting & FAQ](docs/troubleshooting.md) (Common issues)
+- [Performance Tuning](docs/performance.md) (JVM, Netty & HikariCP)
+- [Development Tools](docs/tools.md) (Python scripts & Generators)
+- [API Documentation](docs/api.md) (OpenAPI & Authentication)
+- [Reporting Engine](docs/reports.md) (Architecture & Providers)
+- [Database & Persistence](docs/database.md) (Liquibase & Storage)
+- [Security Overview](docs/security.md) (Authentication & Permissions)
+- [API Reference](https://www.traccar.org/api-reference/)
+- [Protocol Documentation](https://www.traccar.org/protocols/)
 
 ## License
 
-    Apache License, Version 2.0
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-        http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
+[Apache License, Version 2.0](LICENSE.txt)
