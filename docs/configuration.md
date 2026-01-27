@@ -1,6 +1,6 @@
 # Configuration Reference
 
-Traccar is highly configurable via the `conf/traccar.xml` file. This document lists common configuration keys found in `org.traccar.config.Keys`.
+Fleet is highly configurable via the `conf/Fleet.xml` file. This document lists common configuration keys found in `org.Fleet.config.Keys`.
 
 ## 1. Web Interface
 | Key | Type | Default | Description |
@@ -23,7 +23,7 @@ Traccar is highly configurable via the `conf/traccar.xml` file. This document li
 | :--- | :--- | :--- | :--- |
 | `server.timeout` | Integer | - | Global connection timeout in seconds. |
 | `server.statistics` | String | (Analytics) | URL for anonymous usage statistics. |
-| `server.forward` | String | - | URL to forward position data to (e.g., another Traccar instance). |
+| `server.forward` | String | - | URL to forward position data to (e.g., another Fleet instance). |
 
 ## 4. Geocoding & Geolocation
 | Key | Type | Default | Description |

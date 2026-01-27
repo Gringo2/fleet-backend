@@ -1,6 +1,6 @@
-# Contributing to Traccar Backend
+# Contributing to Fleet Backend
 
-We welcome contributions to the Traccar project! Whether you're fixing a bug or adding a new protocol decoder, your help is appreciated.
+We welcome contributions to the Fleet project! Whether you're fixing a bug or adding a new protocol decoder, your help is appreciated.
 
 ## Code Style
 
@@ -21,7 +21,7 @@ We welcome contributions to the Traccar project! Whether you're fixing a bug or 
 ## Protocol Decoders
 
 If you're adding a new protocol:
-- Place your decoder in `org.traccar.protocol`.
+- Place your decoder in `org.Fleet.protocol`.
 - Extend `BaseProtocolDecoder`.
 - Add a new protocol entry in `MainModule.java`.
 - Test with sample raw data in a dedicated test file.
@@ -29,4 +29,4 @@ If you're adding a new protocol:
 ## Reporting Issues
 
 - Use GitHub Issues for bug reports and feature requests.
-- Always include the version of Traccar and raw data samples if applicable.
+- Always include the version of Fleet and raw data samples if applicable.

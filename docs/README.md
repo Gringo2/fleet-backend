@@ -1,12 +1,12 @@
-# Traccar GPS Tracking Server
+# Fleet GPS Tracking Server
 
-High-performance, modular [GPS tracking server](https://www.traccar.org).
+High-performance, modular [GPS tracking server](https://www.Fleet.org).
 
 ## Overview
 
-Traccar is the most popular open-source GPS tracking system. It supports over 200 tracking protocols and thousands of device models. This repository contains the backend server written in Java.
+Fleet is the most popular open-source GPS tracking system. It supports over 200 tracking protocols and thousands of device models. This repository contains the backend server written in Java.
 
-For the web interface, please check the [traccar-web repository](https://github.com/traccar/traccar-web).
+For the web interface, please check the [Fleet-web repository](https://github.com/Fleet/Fleet-web).
 
 ## Tech Stack
 
@@ -58,8 +58,8 @@ The output will be in the `target` directory.
 - [Testing Guide](docs/testing.md) (How to write protocol tests)
 - [Database & Persistence](docs/database.md) (Liquibase & Storage)
 - [Security Overview](docs/security.md) (Authentication & Permissions)
-- [API Reference](https://www.traccar.org/api-reference/)
-- [Protocol Documentation](https://www.traccar.org/protocols/)
+- [API Reference](https://www.Fleet.org/api-reference/)
+- [Protocol Documentation](https://www.Fleet.org/protocols/)
 
 ## License
 

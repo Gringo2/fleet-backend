@@ -1,10 +1,10 @@
 # Security & Permissions Overview
 
-This document summarizes the authentication and authorization mechanisms used in the Traccar backend.
+This document summarizes the authentication and authorization mechanisms used in the Fleet backend.
 
 ## 1. Authentication
 
-Traccar supports multiple authentication methods:
+Fleet supports multiple authentication methods:
 - **Email/Password**: Standard login via `/api/session`.
 - **User Tokens**: Permanent or temporary tokens generated via `/api/session/token`.
 - **OpenID Connect (OIDC)**: Integration with external identity providers (Google, Keycloak, etc.).
@@ -35,7 +35,7 @@ The `SecurityRequestFilter` intercepts incoming API requests and populates the `
 
 ## 2. Authorization (Permissions)
 
-Traccar uses a centralized `PermissionsService` to control data access. Permission is usually checked based on relationships in the database (e.g., a User has access to a Device).
+Fleet uses a centralized `PermissionsService` to control data access. Permission is usually checked based on relationships in the database (e.g., a User has access to a Device).
 
 ### Relationship-based Permissions
 Most entities have a many-to-many relationship (Permissions). For example:

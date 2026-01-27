@@ -1,22 +1,22 @@
 # Database & Persistence Guide
 
-This document explains how Traccar manages data persistence and schema updates.
+This document explains how Fleet manages data persistence and schema updates.
 
 ## 1. Schema Management (Liquibase)
 
-Traccar uses **Liquibase** to manage database migrations. This allows the server to automatically create and update its own database schema across different versions.
+Fleet uses **Liquibase** to manage database migrations. This allows the server to automatically create and update its own database schema across different versions.
 
 - **Changelogs**: Located in the `schema/` directory.
-- **Initialization**: On startup, Traccar checks the `DATABASECHANGELOG` table and applies any missing changes in order.
+- **Initialization**: On startup, Fleet checks the `DATABASECHANGELOG` table and applies any missing changes in order.
 - **Customization**: If you need to add custom columns, create a new XML changelog file in `schema/` and include it in `changelog-master.xml`.
 
 ## 2. Persistence Layer (`DatabaseStorage`)
 
-Unlike many applications that use JPA or Hibernate, Traccar uses a custom, high-performance database abstraction layer.
+Unlike many applications that use JPA or Hibernate, Fleet uses a custom, high-performance database abstraction layer.
 
-- **Primary Class**: `org.traccar.storage.DatabaseStorage`.
+- **Primary Class**: `org.Fleet.storage.DatabaseStorage`.
 - **Logic**: It dynamically builds SQL queries based on class annotations (`@StorageName`, `@StorageIgnore`).
-- **Mapping**: Data is mapped to/from model objects (in `org.traccar.model`) using reflection and Jackson for attribute blobs (stored as JSON in some databases).
+- **Mapping**: Data is mapped to/from model objects (in `org.Fleet.model`) using reflection and Jackson for attribute blobs (stored as JSON in some databases).
 
 ```mermaid
 erDiagram
@@ -57,7 +57,7 @@ erDiagram
 
 ## 3. Storage Requests
 
-The `org.traccar.storage.query` package provides a DSL for building storage queries:
+The `org.Fleet.storage.query` package provides a DSL for building storage queries:
 
 ```java
 Request request = new Request(

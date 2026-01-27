@@ -1,6 +1,6 @@
 # Performance & Tuning Guide
 
-Traccar is designed to handle thousands of devices on a single server, but achieving high concurrency requires proper tuning.
+Fleet is designed to handle thousands of devices on a single server, but achieving high concurrency requires proper tuning.
 
 ## 1. Java Virtual Machine (JVM)
 
@@ -10,7 +10,7 @@ Allocating sufficient memory is the first step.
 
 ## 2. Netty Threading
 
-Traccar uses Netty for asynchronous networking.
+Fleet uses Netty for asynchronous networking.
 - `server.nettyBossThreads`: Handles incoming connections. Default is 1, which is usually sufficient.
 - `server.nettyThreads`: Worker threads for decoding data. Default is `CPU Cores * 2`. If you have high CPU usage, increasing this won't help; you need more cores or fewer devices.
 

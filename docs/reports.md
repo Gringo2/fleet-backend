@@ -1,10 +1,10 @@
 # Reporting Engine
 
-Traccar includes a flexible reporting engine capable of generating summary data, trip logs, and event history in various formats.
+Fleet includes a flexible reporting engine capable of generating summary data, trip logs, and event history in various formats.
 
 ## 1. Architecture
 
-The core logic resides in `org.traccar.reports`.
+The core logic resides in `org.Fleet.reports`.
 - **API Layer**: `ReportResource.java` handles the HTTP requests (e.g., `/api/reports/trips`).
 - **Providers**: Each report type has a "Provider" class (e.g., `TripsReportProvider`) that extracts data from the database.
 - **Writers**: The raw data is passed to a specific writer (Excel, CSV, JSON) for formatting.
@@ -22,4 +22,4 @@ The core logic resides in `org.traccar.reports`.
 To add a column to the Excel export:
 1.  Verify the data is available in the Model (e.g., `Position.java`).
 2.  Modify the corresponding ReportProvider (e.g., `TripsReportProvider`).
-3.  Add the cell mapping in the `org.traccar.reports.common.ReportUtils` class or the specific report builder.
+3.  Add the cell mapping in the `org.Fleet.reports.common.ReportUtils` class or the specific report builder.

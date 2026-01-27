@@ -1,10 +1,10 @@
 # API Documentation
 
-The Traccar API allows you to programmatically interact with the server. It is a RESTful API built using **JAX-RS** (Jersey).
+The Fleet API allows you to programmatically interact with the server. It is a RESTful API built using **JAX-RS** (Jersey).
 
 ## 1. OpenAPI Specification
 
-Traccar provides an OpenAPI 3.0 specification file.
+Fleet provides an OpenAPI 3.0 specification file.
 - **Location**: `openapi.yaml` in the root of the backend repository.
 - **Usage**: You can import this file into tools like [Postman](https://www.postman.com/) or [Swagger UI](https://swagger.io/tools/swagger-ui/) to explore and test the endpoints interactively.
 
@@ -31,5 +31,5 @@ Almost all endpoints require authentication.
 - `ws://host:port/api/socket`: Real-time stream of events, positions, and device status.
 
 ## 4. Code Structure
-- **Resources**: `org.traccar.api.resource` - These classes define the endpoints.
-- **Models**: `org.traccar.model` - The request/response objects.
+- **Resources**: `org.Fleet.api.resource` - These classes define the endpoints.
+- **Models**: `org.Fleet.model` - The request/response objects.

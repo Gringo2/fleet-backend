@@ -1,10 +1,10 @@
 # Protocol Development Guide
 
-Traccar supports over 600 protocols. This guide explains how to implement a new protocol for the Traccar backend.
+Fleet supports over 600 protocols. This guide explains how to implement a new protocol for the Fleet backend.
 
 ## 1. Core Concepts
 
-All protocols are located in `org.traccar.protocol`. A typical implementation consists of:
+All protocols are located in `org.Fleet.protocol`. A typical implementation consists of:
 - **`[Name]Protocol.java`**: Defines the protocol name and the Netty pipeline (TCP/UDP ports).
 - **`[Name]ProtocolDecoder.java`**: Parses the incoming raw data (binary or text) into `Position` objects.
 - **`[Name]ProtocolEncoder.java`** (Optional): Encodes commands (e.g., ignition off) into the device's specific format.
@@ -63,8 +63,8 @@ public class MyProtocolDecoder extends BaseProtocolDecoder {
 
 ## 3. Testing Your Protocol
 
-Traccar has a built-in testing framework.
-1. Create a `src/test/java/org/traccar/protocol/MyProtocolDecoderTest.java`.
+Fleet has a built-in testing framework.
+1. Create a `src/test/java/org/Fleet/protocol/MyProtocolDecoderTest.java`.
 2. Use `verifyPositions` to check if your hex/text strings decode to the expected values.
 
 ```java
@@ -81,4 +81,4 @@ public class MyProtocolDecoderTest extends ProtocolTest {
 ## 4. Best Practices
 - **Device Sessions**: Always use `getDeviceSession` to associate data with a device.
 - **Buffer Management**: Be careful with `ByteBuf` read indices.
-- **Protocol Encoders**: If your device supports commands, implement `BaseProtocolEncoder` to translate Traccar commands into binary packets.
+- **Protocol Encoders**: If your device supports commands, implement `BaseProtocolEncoder` to translate Fleet commands into binary packets.

@@ -5,14 +5,14 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
-      MYSQL_DATABASE: traccar
-      MYSQL_USER: traccar
-      MYSQL_PASSWORD: traccar
+      MYSQL_DATABASE: Fleet
+      MYSQL_USER: Fleet
+      MYSQL_PASSWORD: Fleet
     volumes:
-      - /opt/traccar/data:/var/lib/mysql
+      - /opt/Fleet/data:/var/lib/mysql
 
-  traccar:
-    image: traccar/traccar:latest
+  Fleet:
+    image: Fleet/Fleet:latest
     restart: unless-stopped
     depends_on:
       - database
@@ -20,7 +20,7 @@ services:
       CONFIG_USE_ENVIRONMENT_VARIABLES: "true"
       DATABASE_DRIVER: com.mysql.cj.jdbc.Driver
       DATABASE_URL: >-
-        jdbc:mysql://database:3306/traccar
+        jdbc:mysql://database:3306/Fleet
         ?zeroDateTimeBehavior=round
         &serverTimezone=UTC
         &allowPublicKeyRetrieval=true
@@ -30,8 +30,8 @@ services:
         &useUnicode=yes
         &characterEncoding=UTF-8
         &sessionVariables=sql_mode=''
-      DATABASE_USER: traccar
-      DATABASE_PASSWORD: traccar
+      DATABASE_USER: Fleet
+      DATABASE_PASSWORD: Fleet
     healthcheck:
       test: [ "CMD", "wget", "-q", "--spider", "http://localhost:8082/api/health" ]
       interval: 2m
@@ -42,7 +42,7 @@ services:
       - "8082:8082"
       - "5000-5500:5000-5500"
     volumes:
-      - /opt/traccar/logs:/opt/traccar/logs
+      - /opt/Fleet/logs:/opt/Fleet/logs
 
   autoheal:
     image: willfarrell/autoheal:latest

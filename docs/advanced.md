@@ -1,6 +1,6 @@
 # Advanced Concepts
 
-This guide covers powerful backend features that allow you to extend Traccar's functionality without recompiling the code.
+This guide covers powerful backend features that allow you to extend Fleet's functionality without recompiling the code.
 
 ## 1. Computed Attributes (JEXL)
 
@@ -37,9 +37,9 @@ last != null && last.attributes.temp > 0 && position.attributes.temp < 0 ? "lowT
 
 ## 2. Notification Templates (Velocity)
 
-Traccar uses [Apache Velocity](https://velocity.apache.org/) for formatting email, SMS, and web notifications.
+Fleet uses [Apache Velocity](https://velocity.apache.org/) for formatting email, SMS, and web notifications.
 
-- **Location**: Templates are stored in the `templates/` directory (configurable via `templates.root` in `traccar.xml`).
+- **Location**: Templates are stored in the `templates/` directory (configurable via `templates.root` in `Fleet.xml`).
 - **File Naming**: `[type].vm` (e.g., `deviceOnline.vm`, `alarm.vm`).
 
 ### Template Context
@@ -67,19 +67,19 @@ Location: <a href="$webUrl?eventId=$event.id">Link</a>
 
 ## 3. Position Forwarding
 
-Traccar can forward raw or decoded position data to third-party platforms in real-time.
+Fleet can forward raw or decoded position data to third-party platforms in real-time.
 
-- **URL**: Configured via `forward.url` in `traccar.xml`.
+- **URL**: Configured via `forward.url` in `Fleet.xml`.
 - **Customization**: You can implement `PositionForwardingHandler` for complex logic or use the default JSON/URL-encoded forwarder.
 - **Headers**: Use `forward.header` to pass authentication tokens to the destination server.
 
 ## 4. External Authentication (LDAP & OIDC)
 
-For enterprise environments, Traccar supports integration with identity providers.
+For enterprise environments, Fleet supports integration with identity providers.
 
 - **LDAP**: Connect to Active Directory or OpenLDAP by configuring the `ldap.*` keys (server URL, base DN).
 - **OpenID Connect (OIDC)**: Allows login via Google, Keycloak, or Okta. Requires configuring `oidc.clientId`, `oidc.clientSecret`, and the discovery URL.
 
 ## 5. Extensibility Logic
-- **Notificators**: Implemented in `org.traccar.notificators`. To add a new one (e.g., Slack), implement `Notificator` and register it in the config `notificator.types`.
-- **Geocoders**: Implemented in `org.traccar.geocoder`. New providers can be added by implementing `Geocoder`.
+- **Notificators**: Implemented in `org.Fleet.notificators`. To add a new one (e.g., Slack), implement `Notificator` and register it in the config `notificator.types`.
+- **Geocoders**: Implemented in `org.Fleet.geocoder`. New providers can be added by implementing `Geocoder`.

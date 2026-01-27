@@ -12,12 +12,12 @@ Use this section to look up what versions of this project are currently being su
 
 ## Reporting a Vulnerability
 
-We take the security of Traccar seriously. If you have discovered a security vulnerability, we appreciate your help in disclosing it to us in a responsible manner.
+We take the security of Fleet seriously. If you have discovered a security vulnerability, we appreciate your help in disclosing it to us in a responsible manner.
 
 ### Process
 
 1.  **Do not** open a public issue on GitHub.
-2.  Email the details of the vulnerability to **security@traccar.org**.
+2.  Email the details of the vulnerability to **security@Fleet.org**.
 3.  Include as much information as possible, including:
     *   Type of vulnerability (e.g., SQL Injection, XSS, RCE).
     *   Step-by-step instructions to reproduce the issue.

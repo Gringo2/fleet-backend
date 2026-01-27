@@ -4,24 +4,24 @@ services:
     image: timescale/timescaledb:latest-pg16
     restart: unless-stopped
     environment:
-      POSTGRES_DB: traccar
-      POSTGRES_USER: traccar
-      POSTGRES_PASSWORD: traccar
+      POSTGRES_DB: Fleet
+      POSTGRES_USER: Fleet
+      POSTGRES_PASSWORD: Fleet
       TIMESCALEDB_TELEMETRY: "off"
     volumes:
-      - /opt/traccar/data:/var/lib/postgresql/data
+      - /opt/Fleet/data:/var/lib/postgresql/data
 
-  traccar:
-    image: traccar/traccar:latest
+  Fleet:
+    image: Fleet/Fleet:latest
     restart: unless-stopped
     depends_on:
       - database
     environment:
       CONFIG_USE_ENVIRONMENT_VARIABLES: "true"
       DATABASE_DRIVER: org.postgresql.Driver
-      DATABASE_URL: jdbc:postgresql://database:5432/traccar
-      DATABASE_USER: traccar
-      DATABASE_PASSWORD: traccar
+      DATABASE_URL: jdbc:postgresql://database:5432/Fleet
+      DATABASE_USER: Fleet
+      DATABASE_PASSWORD: Fleet
     healthcheck:
       test: [ "CMD", "wget", "-q", "--spider", "http://localhost:8082/api/health" ]
       interval: 2m
@@ -32,7 +32,7 @@ services:
       - "8082:8082"
       - "5000-5500:5000-5500"
     volumes:
-      - /opt/traccar/logs:/opt/traccar/logs
+      - /opt/Fleet/logs:/opt/Fleet/logs
 
   autoheal:
     image: willfarrell/autoheal:latest

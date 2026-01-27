@@ -1,8 +1,8 @@
-# Project Structure - Traccar Backend
+# Project Structure - Fleet Backend
 
-This document outlines the organization of the Traccar backend source code.
+This document outlines the organization of the Fleet backend source code.
 
-## Package Overview (`org.traccar`)
+## Package Overview (`org.Fleet`)
 
 ```mermaid
 graph TD
@@ -14,7 +14,7 @@ graph TD
     Storage -->|Update| Broadcast[BroadcastService]
     Broadcast -->|WebSocket| Web[Web Interface]
     
-    subgraph "Core Server (org.traccar)"
+    subgraph "Core Server (org.Fleet)"
     Netty
     Decoders
     Handler

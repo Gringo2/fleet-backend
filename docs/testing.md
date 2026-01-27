@@ -1,14 +1,14 @@
-# Testing Guide - Traccar Backend
+# Testing Guide - Fleet Backend
 
-This guide explains how to write and run tests for the Traccar backend, with a focus on protocol decoders.
+This guide explains how to write and run tests for the Fleet backend, with a focus on protocol decoders.
 
 ## 1. Protocol Decoder Tests
 
-Most contributions to Traccar involve adding or modifying protocol decoders. These are tested using `ProtocolTest` which provides helper methods to verify decoding logic without a running database or network.
+Most contributions to Fleet involve adding or modifying protocol decoders. These are tested using `ProtocolTest` which provides helper methods to verify decoding logic without a running database or network.
 
 ### How to add a new protocol test:
 
-1.  **Create a test class** in `src/test/java/org/traccar/protocol/` (e.g., `Gps103ProtocolDecoderTest.java`).
+1.  **Create a test class** in `src/test/java/org/Fleet/protocol/` (e.g., `Gps103ProtocolDecoderTest.java`).
 2.  **Inherit** from `ProtocolTest`.
 3.  **Implement** the test method using `verifyPosition` or `verifyPositions`.
 
@@ -47,7 +47,7 @@ To run all tests:
 
 To run a specific test class:
 ```bash
-./gradlew test --tests org.traccar.protocol.Gps103ProtocolDecoderTest
+./gradlew test --tests org.Fleet.protocol.Gps103ProtocolDecoderTest
 ```
 
 ## 3. Best Practices

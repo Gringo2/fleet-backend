@@ -1,10 +1,10 @@
 # Caching Architecture
 
-Traccar uses a sophisticated in-memory caching system to handle real-time tracking of thousands of devices with minimal database load.
+Fleet uses a sophisticated in-memory caching system to handle real-time tracking of thousands of devices with minimal database load.
 
 ## 1. The `CacheManager`
 
-The `CacheManager` (`org.traccar.session.cache`) is a singleton service that maintains the live state of the system.
+The `CacheManager` (`org.Fleet.session.cache`) is a singleton service that maintains the live state of the system.
 
 ### Key Responsibilities
 - **Live Positions**: Stores the most recent `Position` for every active device.
@@ -13,7 +13,7 @@ The `CacheManager` (`org.traccar.session.cache`) is a singleton service that mai
 
 ## 2. Invalidation & Sync
 
-The cache must stay synchronized with the database and with other Traccar nodes (in a clustered environment).
+The cache must stay synchronized with the database and with other Fleet nodes (in a clustered environment).
 
 - **Broadcast Service**: When an object is updated via the API, the `BroadcastService` notifies all nodes to invalidate or update their local cache.
 - **Permission Changes**: If a user is unlinked from a device, the cache is immediately updated to ensure security is enforced in real-time.

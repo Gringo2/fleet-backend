@@ -1,6 +1,6 @@
 # Development Tools
 
-Traccar includes several python scripts in the `tools/` directory to assist with testing and development.
+Fleet includes several python scripts in the `tools/` directory to assist with testing and development.
 
 ## 1. Test Generator (`test-generator.py`)
 Simulates a device moving along a path in Paris.

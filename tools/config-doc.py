@@ -6,7 +6,7 @@ import argparse
 import json
 
 _KEYS_FILE = os.path.join(
-    os.path.dirname(__file__), "../src/main/java/org/traccar/config/Keys.java"
+    os.path.dirname(__file__), "../src/main/java/org/Fleet/config/Keys.java"
 )
 
 
