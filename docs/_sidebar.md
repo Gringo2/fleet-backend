@@ -11,6 +11,6 @@
 * [API Documentation](api.md)
 * [Reporting Engine](reports.md)
 * [Testing Guide](testing.md)
-* [Contributing](https://github.com/Fleet/Fleet/blob/master/CONTRIBUTING.md)
+* [Contributing](https://github.com/Gringo2/fleet-backend/blob/master/CONTRIBUTING.md)
 * [Database & Persistence](database.md)
 * [Security Overview](security.md)

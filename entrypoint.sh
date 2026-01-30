@@ -18,7 +18,7 @@ if [ -n "$DATABASE_URL" ]; then
     DB_NAME=$(echo $HOST_PORT_DB | cut -d/ -f2)
 
     mkdir -p conf
-    cat > conf/traccar.xml <<EOF
+    cat > conf/fleet.xml <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE properties SYSTEM 'http://java.sun.com/dtd/properties.dtd'>
 <properties>
@@ -34,4 +34,4 @@ else
     echo "No DATABASE_URL found, using default H2 configuration."
 fi
 
-exec java -Xmx512m -jar tracker-server.jar conf/traccar.xml
+exec java -Xmx512m -jar tracker-server.jar conf/fleet.xml

@@ -8,9 +8,9 @@ RUN ./gradlew assemble --no-daemon
 
 # Stage 2: Runtime
 FROM eclipse-temurin:21-jre-jammy
-WORKDIR /opt/traccar
+WORKDIR /opt/fleet
 COPY --from=build /app/target/tracker-server.jar .
-COPY --from=build /app/setup/traccar.xml ./conf/
+COPY --from=build /app/setup/fleet.xml ./conf/
 COPY --from=build /app/schema ./schema
 COPY --from=build /app/templates ./templates
 COPY --from=build /app/entrypoint.sh .

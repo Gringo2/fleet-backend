@@ -1,12 +1,16 @@
+<p align="center">
+  <img src="logo.png" alt="Fleet Logo" width="600">
+</p>
+
 # Fleet GPS Tracking Server
 
-High-performance, modular [GPS tracking server](https://www.Fleet.org).
+High-performance, modular GPS tracking server.
 
 ## Overview
 
-Fleet is the most popular open-source GPS tracking system. It supports over 200 tracking protocols and thousands of device models. This repository contains the backend server written in Java.
+Fleet is an open-source GPS tracking system. It supports over 200 tracking protocols and thousands of device models. This repository contains the backend server written in Java.
 
-For the web interface, please check the [Fleet-web repository](https://github.com/Fleet/Fleet-web).
+For the web interface, please check the [Fleet-web repository](https://github.com/Gringo2/fleet-web).
 
 ## Tech Stack
 
@@ -68,8 +72,6 @@ The output will be in the `target` directory.
 - [Reporting Engine](docs/reports.md) (Architecture & Providers)
 - [Database & Persistence](docs/database.md) (Liquibase & Storage)
 - [Security Overview](docs/security.md) (Authentication & Permissions)
-- [API Reference](https://www.Fleet.org/api-reference/)
-- [Protocol Documentation](https://www.Fleet.org/protocols/)
 
 ## License
 
