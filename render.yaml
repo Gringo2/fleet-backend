@@ -1,0 +1,35 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: fleet-backend
+    env: docker
+    plan: free
+    region: ohio
+    # Health check to ensure service is up
+    healthCheckPath: /api/server
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fleet-db
+          property: connectionString
+
+  # Frontend Static Site
+  - type: static
+    name: fleet-frontend
+    env: static
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    # We pass the backend URL as an environment variable to the frontend
+    # Note: For Vite, these must start with VITE_
+    envVars:
+      - key: VITE_URL
+        fromService:
+          type: web
+          name: fleet-backend
+          property: host
+
+databases:
+  - name: fleet-db
+    plan: free
+    region: ohio
